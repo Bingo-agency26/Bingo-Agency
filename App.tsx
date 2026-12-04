@@ -3,7 +3,7 @@ import { HashRouter as Router, Routes, Route, useLocation } from 'react-router-d
 import { Header } from './components/Header';
 import { Footer } from './components/Footer';
 import { CookieBanner } from './components/CookieBanner';
-import { Legal } from './components/Legal';
+import { Legal, LegalContent } from './components/Legal';
 import { HomePage } from './pages/HomePage';
 import { AnimatePresence } from 'framer-motion';
 
@@ -24,6 +24,7 @@ const AnimatedRoutes = () => {
           <Route path="/services" element={<ServicesPage />} />
           <Route path="/pricing" element={<PricingPage />} />
           <Route path="/blog" element={<BlogPage />} />
+          <Route path="/confidentialite" element={<div className="mx-auto max-w-4xl pt-24"><LegalContent page /></div>} />
           <Route path="/contact" element={<ContactPage />} />
           <Route path="/admin" element={<AdminPage />} />
         </Routes>
