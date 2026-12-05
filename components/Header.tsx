@@ -1,3 +1,4 @@
+import { WhatsAppButton } from './WhatsAppButton';
 import React, { useState, useEffect } from 'react';
 import { Menu, X } from 'lucide-react';
 import { IMAGES, LINKS } from '../constants';
@@ -136,6 +137,8 @@ export const Header: React.FC = () => {
               Réserver un Audit Gratuit
             </Button>
             
+            <WhatsAppButton className="mt-4 w-full" onClick={() => setIsMobileMenuOpen(false)} />
+
             <div className="mt-6 text-center">
               <p className="text-xs font-medium mb-2" style={{color: '#6B6B6B'}}>Besoin d'aide ?</p>
               <a 

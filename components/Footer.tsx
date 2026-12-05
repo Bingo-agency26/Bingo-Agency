@@ -1,3 +1,4 @@
+import { WhatsAppButton } from './WhatsAppButton';
 import React from 'react';
 import { LINKS, IMAGES } from '../constants';
 import { Facebook, Linkedin, Instagram } from 'lucide-react';
@@ -75,6 +76,7 @@ export const Footer: React.FC<FooterProps> = ({ onOpenLegal }) => {
              <h4 className="font-bold mb-4 text-white">Contact</h4>
              <ul className="space-y-2 text-sm" style={{color: '#E0E0E0'}}>
                <li><a href={`mailto:${LINKS.email}`} className="transition-colors" onMouseEnter={(e) => e.currentTarget.style.color = '#D33600'} onMouseLeave={(e) => e.currentTarget.style.color = '#E0E0E0'}>{LINKS.email}</a></li>
+               <li><WhatsAppButton className="mt-2" /></li>
                <li>Toulouse, France</li>
              </ul>
           </div>

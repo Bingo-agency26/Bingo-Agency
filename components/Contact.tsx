@@ -1,3 +1,4 @@
+import { WhatsAppButton } from './WhatsAppButton';
 import React, { useState, FormEvent } from 'react';
 import { Button } from './Button';
 import { LINKS } from '../constants';
@@ -46,6 +47,8 @@ export const Contact: React.FC = () => {
             <p className="mb-6 md:mb-8 leading-relaxed" style={{color: '#4A4A4A'}}>
               Vous avez un projet en tête ? Remplissez le formulaire ou contactez-nous directement.
             </p>
+
+            <WhatsAppButton className="mb-6" />
 
             <div className="space-y-4 md:space-y-6 mb-8 md:mb-10">
               <div className="flex items-start gap-3 md:gap-4">
