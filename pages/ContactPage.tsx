@@ -1,3 +1,4 @@
+import { WhatsAppButton } from '../components/WhatsAppButton';
 import React, { useEffect, useState, FormEvent } from 'react';
 import { motion } from 'framer-motion';
 import { ArrowLeft, Mail, MapPin, Check, Loader, X } from 'lucide-react';
@@ -134,6 +135,7 @@ export const ContactPage: React.FC = () => {
           >
             <div>
               <h3 className="text-3xl font-black mb-6">Contact Direct</h3>
+              <WhatsAppButton className="mb-6" />
               <div className="space-y-6">
                 <a href={`mailto:${LINKS.email}`} className="flex items-center gap-6 group">
                   <div className="w-16 h-16 rounded-full bg-white/20 flex items-center justify-center group-hover:bg-white group-hover:text-[#FF4500] transition-colors">
