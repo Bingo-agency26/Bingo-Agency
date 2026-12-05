@@ -1,7 +1,6 @@
-import { WhatsAppButton } from '../components/WhatsAppButton';
 import React, { useEffect, useState, FormEvent } from 'react';
 import { motion } from 'framer-motion';
-import { ArrowLeft, Mail, MapPin, Check, Loader, X } from 'lucide-react';
+import { ArrowLeft, Mail, MapPin, Check, Loader, X, MessageCircle } from 'lucide-react';
 import { Link } from 'react-router-dom';
 import { LINKS } from '../constants';
 import emailjs from '@emailjs/browser';
@@ -135,8 +134,19 @@ export const ContactPage: React.FC = () => {
           >
             <div>
               <h3 className="text-3xl font-black mb-6">Contact Direct</h3>
-              <WhatsAppButton className="mb-6" />
               <div className="space-y-6">
+                <a
+                  href="https://wa.me/33668861053"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  aria-label="Contacter Bingo Agency sur WhatsApp au +33 6 68 86 10 53 (nouvel onglet)"
+                  className="flex items-center gap-6 group rounded-lg focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-white"
+                >
+                  <div className="w-16 h-16 shrink-0 rounded-full bg-white/20 flex items-center justify-center group-hover:bg-white group-hover:text-[#FF4500] transition-colors">
+                    <MessageCircle size={28} aria-hidden="true" />
+                  </div>
+                  <span className="text-2xl font-bold">+33 6 68 86 10 53</span>
+                </a>
                 <a href={`mailto:${LINKS.email}`} className="flex items-center gap-6 group">
                   <div className="w-16 h-16 rounded-full bg-white/20 flex items-center justify-center group-hover:bg-white group-hover:text-[#FF4500] transition-colors">
                     <Mail size={28} />
