@@ -30,10 +30,10 @@ export const Header: React.FC = () => {
   }, [isMobileMenuOpen]);
 
   const navLinks = [
-    { name: 'Services', href: '/services' },
-    { name: 'Tarifs', href: '/pricing' },
-    { name: 'Blog', href: '/blog' },
-    { name: 'Contact', href: '/contact' },
+    { name: 'Services', href: '/services/' },
+    { name: 'Tarifs', href: '/pricing/' },
+    { name: 'Blog', href: '/blog/' },
+    { name: 'Contact', href: '/contact/' },
   ];
 
   return (
@@ -87,6 +87,7 @@ export const Header: React.FC = () => {
             <button 
               className="md:hidden relative z-[110] p-2 -mr-2"
               aria-label="Menu principal"
+              aria-expanded={isMobileMenuOpen}
               onClick={() => setIsMobileMenuOpen(!isMobileMenuOpen)}
               style={{color: isMobileMenuOpen ? '#FF4500' : '#1A1A1A'}}
             >
@@ -104,7 +105,8 @@ export const Header: React.FC = () => {
         />
       )}
 
-      <div 
+      <div
+        hidden={!isMobileMenuOpen}
         className={`fixed top-0 right-0 bottom-0 w-full max-w-sm z-[95] md:hidden transition-transform duration-300 ease-out ${
           isMobileMenuOpen ? 'translate-x-0' : 'translate-x-full'
         }`}

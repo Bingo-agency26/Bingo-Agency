@@ -11,10 +11,9 @@
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link rel="preconnect" href="https://images.unsplash.com">
-    <link rel="preconnect" href="https://firestore.googleapis.com">
+
     
-    <!-- Preload LCP Image -->
-    <link rel="preload" as="image" href="/assets/images/hero-bg.jpg">
+
     
     <!-- Preload critical font -->
     
@@ -23,7 +22,10 @@
     
     <!-- Deferred Google Tag Manager & Analytics to avoid Main Thread Blocking -->
     <script>
-      window.addEventListener('load', function() {
+      function loadAnalytics() {
+        if (window.location.hostname !== 'www.bingo-agency.fr' || window.bingoAnalyticsLoaded) return;
+        try { if (localStorage.getItem('bingo-cookie-consent') !== 'accepted') return; } catch { return; }
+        window.bingoAnalyticsLoaded = true;
         setTimeout(function() {
           // GA4
           var gaScript = document.createElement('script');
@@ -41,8 +43,10 @@
           j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
           'https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);
           })(window,document,'script','dataLayer','GTM-NTWWTTWX');
-        }, 3500); // 3.5s delay ensures Lighthouse TBT/TTI is perfect
-      });
+        }, 3500); // Chargement différé ; les performances doivent être mesurées.
+      }
+      window.addEventListener('load', loadAnalytics);
+      window.addEventListener('bingo:consent-accepted', loadAnalytics);
     </script>
   </head>
   <body>

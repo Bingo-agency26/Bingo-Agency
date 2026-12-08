@@ -1,0 +1,26 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+    function isEditor() {
+      return request.auth != null && request.auth.token.editor == true;
+    }
+    match /articleDrafts/{draftId} {
+      allow read: if isEditor();
+      allow create, update: if isEditor()
+        && request.resource.data.keys().hasOnly(['id','title','slug','seoTitle','description','keyword','intent','content','image','imageAlt','category','status','updatedAt','updatedBy'])
+        && request.resource.data.id == draftId
+        && request.resource.data.status == 'draft'
+        && request.resource.data.updatedBy == request.auth.uid
+        && request.resource.data.content is string
+        && request.resource.data.content.size() < 500000;
+      allow delete: if false;
+    }
+    // Legacy articles are read-only for editors during migration.
+    // Public pages come from the reviewed catalogue committed to GitHub.
+    match /articles/{articleId} {
+      allow read: if isEditor();
+      allow write: if false;
+    }
+    match /{document=**} { allow read, write: if false; }
+  }
+}
