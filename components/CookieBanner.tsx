@@ -14,6 +14,7 @@ export const CookieBanner: React.FC = () => {
 
   const handleAccept = () => {
     localStorage.setItem('bingo-cookie-consent', 'accepted');
+    window.dispatchEvent(new Event('bingo:consent-accepted'));
     setIsVisible(false);
   };
 

@@ -64,7 +64,7 @@ export const Pricing: React.FC = () => {
         </div>
         
         <div className="mt-16 text-center">
-          <Link to="/pricing" className="inline-flex items-center gap-2 px-8 py-4 bg-[#FF4500] text-white rounded-full font-bold hover:bg-[#E63E00] transition-colors shadow-lg shadow-[#FF4500]/30 hover:-translate-y-1 transform duration-300">
+          <Link to="/pricing/" className="inline-flex items-center gap-2 px-8 py-4 bg-[#FF4500] text-white rounded-full font-bold hover:bg-[#E63E00] transition-colors shadow-lg shadow-[#FF4500]/30 hover:-translate-y-1 transform duration-300">
             Explorer les tarifs en détail <ArrowRight size={20} />
           </Link>
         </div>

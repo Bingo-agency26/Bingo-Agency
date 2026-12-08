@@ -1,0 +1,112 @@
+[
+  {
+    "id": "3",
+    "title": "Création de Site Internet à Toulouse : Votre Site Sur-Mesure",
+    "keyword": "création site internet Toulouse",
+    "intent": "commerciale — création de site",
+    "url": "https://www.bingo-agency.fr/blog/creation-site-internet-toulouse/",
+    "status": "published-existing",
+    "publishedAt": "2026-09-14T19:28:08.751871",
+    "reviewStatus": "relecture factuelle et commerciale requise",
+    "overlapGroup": "creation-web"
+  },
+  {
+    "id": "6",
+    "title": "Création de Site Internet à Toulouse : Le Guide Stratégique pour PME & TPE",
+    "keyword": "création site internet Toulouse",
+    "intent": "à différencier de l’article 3",
+    "url": "https://www.bingo-agency.fr/blog/creation-site-internet-toulouse-guide-pme/",
+    "status": "published-existing",
+    "publishedAt": "2026-09-11T19:28:08.754612",
+    "reviewStatus": "relecture factuelle et commerciale requise",
+    "overlapGroup": "creation-web"
+  },
+  {
+    "id": "38",
+    "title": "Agence Web à Toulouse : Sites Performants et Sur-Mesure",
+    "keyword": "agence web Toulouse",
+    "intent": "commerciale — choix d’agence",
+    "url": "https://www.bingo-agency.fr/blog/agence-web-toulouse/",
+    "status": "published-existing",
+    "publishedAt": "2026-08-10T19:28:08.788365",
+    "reviewStatus": "relecture factuelle et commerciale requise",
+    "overlapGroup": "creation-web"
+  },
+  {
+    "id": "44",
+    "title": "Création Site Internet à Toulouse : Concevez un Site Performant et sur-Mesure avec Bingo Agency",
+    "keyword": "création site internet Toulouse",
+    "intent": "à différencier de l’article 3",
+    "url": "https://www.bingo-agency.fr/blog/site-internet-sur-mesure-toulouse/",
+    "status": "published-existing",
+    "publishedAt": "2026-08-04T19:28:08.795555",
+    "reviewStatus": "relecture factuelle et commerciale requise",
+    "overlapGroup": "creation-web"
+  },
+  {
+    "id": "15",
+    "title": "Création de Site Web à Toulouse : Le Guide Stratégique pour TPE et PME",
+    "keyword": "création site web Toulouse",
+    "intent": "à différencier de l’article 3",
+    "url": "https://www.bingo-agency.fr/blog/creation-site-web-toulouse-tpe-pme/",
+    "status": "published-existing",
+    "publishedAt": "2026-09-02T19:28:08.764147",
+    "reviewStatus": "relecture factuelle et commerciale requise",
+    "overlapGroup": "creation-web"
+  },
+  {
+    "id": "1",
+    "title": "Agence SEO à Toulouse : Développez Votre Visibilité Google",
+    "keyword": "agence SEO Toulouse",
+    "intent": "commerciale — accompagnement SEO",
+    "url": "https://www.bingo-agency.fr/blog/agence-seo-toulouse/",
+    "status": "published-existing",
+    "publishedAt": "2026-09-16T19:28:08.750922",
+    "reviewStatus": "relecture factuelle et commerciale requise",
+    "overlapGroup": "seo-local"
+  },
+  {
+    "id": "33",
+    "title": "Référencement Naturel à Toulouse : Dominez Google en 2026",
+    "keyword": "référencement naturel Toulouse",
+    "intent": "à différencier de l’article 1",
+    "url": "https://www.bingo-agency.fr/blog/referencement-naturel-toulouse/",
+    "status": "published-existing",
+    "publishedAt": "2026-08-15T19:28:08.784132",
+    "reviewStatus": "relecture factuelle et commerciale requise",
+    "overlapGroup": "seo-local"
+  },
+  {
+    "id": "21",
+    "title": "Agence Marketing Digital à Toulouse : Accélérez Votre Croissance avec Bingo Agency",
+    "keyword": "agence marketing digital Toulouse",
+    "intent": "commerciale — stratégie digitale",
+    "url": "https://www.bingo-agency.fr/blog/agence-marketing-digital-toulouse/",
+    "status": "published-existing",
+    "publishedAt": "2026-08-27T19:28:08.777454",
+    "reviewStatus": "relecture factuelle et commerciale requise",
+    "overlapGroup": "marketing"
+  },
+  {
+    "id": "2",
+    "title": "Agence Google Ads à Toulouse : Maximisez Votre ROI SEA",
+    "keyword": "agence Google Ads Toulouse",
+    "intent": "commerciale — gestion Google Ads",
+    "url": "https://www.bingo-agency.fr/blog/agence-google-ads-toulouse/",
+    "status": "published-existing",
+    "publishedAt": "2026-09-15T19:28:08.751436",
+    "reviewStatus": "relecture factuelle et commerciale requise",
+    "overlapGroup": "google-ads"
+  },
+  {
+    "id": "39",
+    "title": "Agence Communication Digitale à Toulouse | Bingo Agency",
+    "keyword": "agence communication digitale Toulouse",
+    "intent": "commerciale — communication",
+    "url": "https://www.bingo-agency.fr/blog/agence-communication-digitale-toulouse/",
+    "status": "published-existing",
+    "publishedAt": "2026-08-09T19:28:08.789038",
+    "reviewStatus": "relecture factuelle et commerciale requise",
+    "overlapGroup": "marketing"
+  }
+]

@@ -11,7 +11,6 @@ export const ContactPage: React.FC = () => {
   const [submitStatus, setSubmitStatus] = useState<'idle' | 'success' | 'error'>('idle');
 
   useEffect(() => {
-    document.title = "Contact - Bingo Agency";
   }, []);
 
   const handleSubmit = async (e: FormEvent<HTMLFormElement>) => {
@@ -34,7 +33,7 @@ export const ContactPage: React.FC = () => {
 
   return (
     <motion.div
-      initial={{ opacity: 0, scale: 0.95 }}
+      initial={false}
       animate={{ opacity: 1, scale: 1 }}
       exit={{ opacity: 0, scale: 1.05 }}
       transition={{ duration: 0.8, ease: [0.6, 0.05, -0.01, 0.9] }}
@@ -54,7 +53,7 @@ export const ContactPage: React.FC = () => {
       <div className="container mx-auto px-4 md:px-6 relative z-10">
         <div className="text-center max-w-5xl mx-auto mb-12 md:mb-20">
           <motion.h1 
-            initial={{ y: 50, opacity: 0 }}
+            initial={false}
             animate={{ y: 0, opacity: 1 }}
             transition={{ duration: 1, delay: 0.2, type: "spring" }}
             className="text-[15vw] md:text-[12vw] leading-none font-black text-white uppercase tracking-tighter mix-blend-overlay mb-4 md:mb-8"
@@ -62,7 +61,7 @@ export const ContactPage: React.FC = () => {
             Say Hello
           </motion.h1>
           <motion.p 
-            initial={{ opacity: 0 }}
+            initial={false}
             animate={{ opacity: 1 }}
             transition={{ duration: 1, delay: 0.6 }}
             className="text-lg md:text-2xl lg:text-4xl font-medium px-4"
@@ -73,7 +72,7 @@ export const ContactPage: React.FC = () => {
 
         <div className="max-w-6xl mx-auto grid lg:grid-cols-2 gap-10 md:gap-16 items-start">
           <motion.div 
-            initial={{ x: -50, opacity: 0 }}
+            initial={false}
             animate={{ x: 0, opacity: 1 }}
             transition={{ duration: 0.8, delay: 0.8 }}
             className="bg-white text-black p-6 md:p-10 lg:p-12 rounded-[2rem] lg:rounded-[3rem] shadow-2xl"
@@ -127,7 +126,7 @@ export const ContactPage: React.FC = () => {
           </motion.div>
 
           <motion.div 
-            initial={{ x: 100, opacity: 0 }}
+            initial={false}
             animate={{ x: 0, opacity: 1 }}
             transition={{ duration: 0.8, delay: 1 }}
             className="space-y-12 px-4"

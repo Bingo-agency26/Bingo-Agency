@@ -83,7 +83,7 @@ export const Services: React.FC = () => {
 
         <motion.div 
           variants={containerVariants}
-          initial="hidden"
+          initial={false}
           whileInView="visible"
           viewport={{ once: true, margin: "-100px" }}
           className="grid md:grid-cols-2 lg:grid-cols-3 gap-8"
@@ -129,7 +129,7 @@ export const Services: React.FC = () => {
           >
             <h3 className="text-2xl font-bold mb-4">Voir l'expérience complète</h3>
             <p className="mb-8 opacity-90">Découvrez comment nous travaillons en détail et l'impact de nos stratégies.</p>
-            <Link to="/services" className="inline-flex items-center gap-2 bg-white text-[#FF4500] px-6 py-3 rounded-xl font-bold hover:bg-[#FFF4F0] transition-colors" data-cursor="hover">
+            <Link to="/services/" className="inline-flex items-center gap-2 bg-white text-[#FF4500] px-6 py-3 rounded-xl font-bold hover:bg-[#FFF4F0] transition-colors" data-cursor="hover">
               Explorer nos services <ArrowRight size={20} />
             </Link>
           </motion.div>

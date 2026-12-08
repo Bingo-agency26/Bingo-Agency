@@ -1,6 +1,5 @@
 import React, { useEffect } from 'react';
 import { X, Calendar, Clock } from 'lucide-react';
-import { BLOG_POSTS } from '../constants';
 
 interface BlogArticleProps {
   article: any | null;

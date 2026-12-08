@@ -4,10 +4,13 @@
   "version": "0.0.0",
   "type": "module",
   "scripts": {
-    "dev": "vite",
-    "build": "tsc -b && vite build",
+    "dev": "npm run prepare:content && vite",
+    "build": "npm run prepare:content && tsc --noEmit && vite build && vite build --ssr entry-server.tsx --outDir dist-ssr && node scripts/prerender.mjs",
     "lint": "eslint .",
-    "preview": "vite preview"
+    "preview": "vite preview",
+    "prepare:content": "node scripts/prepare-content.mjs",
+    "test": "node --test tests/*.test.mjs",
+    "check:html": "node scripts/check-html.mjs"
   },
   "dependencies": {
     "@emailjs/browser": "^4.4.1",
@@ -24,11 +27,13 @@
     "@tailwindcss/vite": "^4.0.0-beta.1",
     "@types/react": "^18.3.5",
     "@types/react-dom": "^18.3.0",
+    "@types/sanitize-html": "^2.16.2",
     "@vitejs/plugin-react": "^4.3.1",
     "eslint": "^9.9.1",
     "eslint-plugin-react-hooks": "^5.1.0-rc.0",
     "eslint-plugin-react-refresh": "^0.4.11",
     "globals": "^15.9.0",
+    "sanitize-html": "^2.18.2",
     "tailwindcss": "^4.0.0-beta.1",
     "typescript": "^5.5.3",
     "typescript-eslint": "^8.3.0",

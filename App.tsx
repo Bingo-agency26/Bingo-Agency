@@ -1,63 +1,33 @@
-import React, { useState, useEffect, Suspense, lazy } from 'react';
-import { HashRouter as Router, Routes, Route, useLocation } from 'react-router-dom';
+import React, { useEffect, useState, lazy, Suspense } from 'react';
+import { BrowserRouter, Routes, Route, useLocation } from 'react-router-dom';
 import { Header } from './components/Header';
 import { Footer } from './components/Footer';
 import { CookieBanner } from './components/CookieBanner';
 import { Legal, LegalContent } from './components/Legal';
+import { Seo } from './components/Seo';
 import { HomePage } from './pages/HomePage';
-import { AnimatePresence } from 'framer-motion';
-
-const ServicesPage = lazy(() => import('./pages/ServicesPage').then(m => ({ default: m.ServicesPage })));
-const PricingPage = lazy(() => import('./pages/PricingPage').then(m => ({ default: m.PricingPage })));
-const BlogPage = lazy(() => import('./pages/BlogPage').then(m => ({ default: m.BlogPage })));
-const ContactPage = lazy(() => import('./pages/ContactPage').then(m => ({ default: m.ContactPage })));
-const AdminPage = lazy(() => import('./pages/AdminPage').then(m => ({ default: m.AdminPage })));
-
-const AnimatedRoutes = () => {
-  const location = useLocation();
-  
-  return (
-    <AnimatePresence mode="wait">
-      <Suspense fallback={<div className="h-screen flex items-center justify-center text-brand-dark"></div>}>
-        <Routes location={location} key={location.pathname}>
-          <Route path="/" element={<HomePage />} />
-          <Route path="/services" element={<ServicesPage />} />
-          <Route path="/pricing" element={<PricingPage />} />
-          <Route path="/blog" element={<BlogPage />} />
-          <Route path="/confidentialite" element={<div className="mx-auto max-w-4xl pt-24"><LegalContent page /></div>} />
-          <Route path="/contact" element={<ContactPage />} />
-          <Route path="/admin" element={<AdminPage />} />
-        </Routes>
-      </Suspense>
-    </AnimatePresence>
-  );
-};
-
-const ScrollToTop = () => {
-  const { pathname } = useLocation();
-  useEffect(() => {
-    window.scrollTo(0, 0);
-  }, [pathname]);
-  return null;
-};
-
-function App() {
-  const [isLegalOpen, setIsLegalOpen] = useState(false);
-
-  return (
-    <Router>
-      <ScrollToTop />
-      <div className="min-h-screen bg-white text-brand-dark selection:bg-brand-orange selection:text-white">
-        <Header />
-        <main>
-          <AnimatedRoutes />
-        </main>
-        <Footer onOpenLegal={() => setIsLegalOpen(true)} />
-        <CookieBanner />
-        <Legal isOpen={isLegalOpen} onClose={() => setIsLegalOpen(false)} />
-      </div>
-    </Router>
-  );
+import { BlogPage } from './pages/BlogPage';
+import { ArticlePage } from './pages/ArticlePage';
+import { ServicesPage } from './pages/ServicesPage';
+import { PricingPage } from './pages/PricingPage';
+import { ContactPage } from './pages/ContactPage';
+import { NotFoundPage } from './pages/NotFoundPage';
+const AdminPage = lazy(() => import('./pages/AdminPage').then(m => ({default:m.AdminPage})));
+function AdminRoute() {
+  const [mounted,setMounted]=useState(false);
+  useEffect(()=>setMounted(true),[]);
+  return mounted ? <Suspense fallback={<p className="pt-40 px-6">Chargement de l’éditeur…</p>}><AdminPage /></Suspense> : <p className="pt-40 px-6">Chargement de l’éditeur…</p>;
 }
-
-export default App;
+export function SiteApp() {
+  const [isLegalOpen,setIsLegalOpen]=useState(false);
+  const location=useLocation();
+  useEffect(()=>{ if(location.hash) document.getElementById(location.hash.slice(1))?.scrollIntoView(); else window.scrollTo(0,0); },[location.pathname,location.hash]);
+  return <><Seo /><a className="skip-link" href="#contenu">Aller au contenu</a><Header /><main id="contenu"><Routes>
+    <Route path="/" element={<HomePage />} /><Route path="/services" element={<ServicesPage />} />
+    <Route path="/pricing" element={<PricingPage />} /><Route path="/blog" element={<BlogPage />} />
+    <Route path="/blog/:slug" element={<ArticlePage />} /><Route path="/contact" element={<ContactPage />} />
+    <Route path="/confidentialite" element={<div className="mx-auto max-w-4xl pt-32 px-4"><LegalContent page /></div>} />
+    <Route path="/admin" element={<AdminRoute />} /><Route path="*" element={<NotFoundPage />} />
+  </Routes></main><Footer onOpenLegal={()=>setIsLegalOpen(true)} /><CookieBanner /><Legal isOpen={isLegalOpen} onClose={()=>setIsLegalOpen(false)} /></>;
+}
+export default function App() { return <BrowserRouter><SiteApp /></BrowserRouter>; }

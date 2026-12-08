@@ -54,3 +54,8 @@ Bingo-Agency/
 ---
 
 **Bingo Agency © 2026** | Toulouse, France
+
+
+## SEO et publication
+
+Le site génère des pages HTML individuelles à chaque compilation. Voir [le guide de migration et de publication](docs/SEO-MIGRATION.md) pour les brouillons, Firebase, les URL et les vérifications. Aucune sauvegarde de brouillon ne déclenche de publication.

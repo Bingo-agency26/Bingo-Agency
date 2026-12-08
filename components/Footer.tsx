@@ -83,9 +83,9 @@ export const Footer: React.FC<FooterProps> = ({ onOpenLegal }) => {
           <div>
             <h4 className="font-bold mb-4 text-white">Navigation</h4>
             <ul className="space-y-2 text-sm" style={{color: '#E0E0E0'}}>
-              <li><a href="#services" className="transition-colors" onMouseEnter={(e) => e.currentTarget.style.color = '#D33600'} onMouseLeave={(e) => e.currentTarget.style.color = '#E0E0E0'}>Services</a></li>
-              <li><a href="#portfolio" className="transition-colors" onMouseEnter={(e) => e.currentTarget.style.color = '#D33600'} onMouseLeave={(e) => e.currentTarget.style.color = '#E0E0E0'}>Réalisations</a></li>
-              <li><a href="#pricing" className="transition-colors" onMouseEnter={(e) => e.currentTarget.style.color = '#D33600'} onMouseLeave={(e) => e.currentTarget.style.color = '#E0E0E0'}>Tarifs</a></li>
+              <li><a href="/services/" className="transition-colors" onMouseEnter={(e) => e.currentTarget.style.color = '#D33600'} onMouseLeave={(e) => e.currentTarget.style.color = '#E0E0E0'}>Services</a></li>
+              <li><a href="/services/" className="transition-colors" onMouseEnter={(e) => e.currentTarget.style.color = '#D33600'} onMouseLeave={(e) => e.currentTarget.style.color = '#E0E0E0'}>Nos prestations</a></li>
+              <li><a href="/pricing/" className="transition-colors" onMouseEnter={(e) => e.currentTarget.style.color = '#D33600'} onMouseLeave={(e) => e.currentTarget.style.color = '#E0E0E0'}>Tarifs</a></li>
             </ul>
           </div>
           <div>

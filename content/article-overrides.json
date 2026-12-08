@@ -1,0 +1,12 @@
+{
+  "3": {"slug":"creation-site-internet-toulouse", "keyword":"création site internet Toulouse", "intent":"commerciale — création de site"},
+  "6": {"slug":"creation-site-internet-toulouse-guide-pme", "keyword":"création site internet Toulouse", "intent":"à différencier de l’article 3"},
+  "38": {"slug":"agence-web-toulouse", "keyword":"agence web Toulouse", "intent":"commerciale — choix d’agence"},
+  "44": {"slug":"site-internet-sur-mesure-toulouse", "keyword":"création site internet Toulouse", "intent":"à différencier de l’article 3"},
+  "15": {"slug":"creation-site-web-toulouse-tpe-pme", "keyword":"création site web Toulouse", "intent":"à différencier de l’article 3"},
+  "1": {"slug":"agence-seo-toulouse", "keyword":"agence SEO Toulouse", "intent":"commerciale — accompagnement SEO"},
+  "33": {"slug":"referencement-naturel-toulouse", "keyword":"référencement naturel Toulouse", "intent":"à différencier de l’article 1"},
+  "21": {"slug":"agence-marketing-digital-toulouse", "keyword":"agence marketing digital Toulouse", "intent":"commerciale — stratégie digitale"},
+  "2": {"slug":"agence-google-ads-toulouse", "keyword":"agence Google Ads Toulouse", "intent":"commerciale — gestion Google Ads"},
+  "39": {"slug":"agence-communication-digitale-toulouse", "keyword":"agence communication digitale Toulouse", "intent":"commerciale — communication"}
+}

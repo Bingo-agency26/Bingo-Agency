@@ -13,7 +13,7 @@ const Card = ({ plan, index }: { plan: any, index: number }) => {
       style={{ top: topOffset }}
     >
       <motion.div 
-        initial={{ opacity: 0, y: 100 }}
+        initial={false}
         whileInView={{ opacity: 1, y: 0 }}
         viewport={{ once: true, margin: "-50px" }}
         className={`p-8 md:p-16 rounded-[2.5rem] shadow-2xl border border-white/10 flex flex-col md:flex-row gap-12 justify-between items-center`}
@@ -60,12 +60,11 @@ const Card = ({ plan, index }: { plan: any, index: number }) => {
 
 export const PricingPage: React.FC = () => {
   useEffect(() => {
-    document.title = "Tarifs Détaillés - Bingo Agency";
   }, []);
 
   return (
     <motion.div
-      initial={{ opacity: 0, filter: "blur(10px)" }}
+      initial={false}
       animate={{ opacity: 1, filter: "blur(0px)" }}
       exit={{ opacity: 0, filter: "blur(10px)" }}
       transition={{ duration: 0.8, ease: [0.6, 0.05, -0.01, 0.9] }}
@@ -80,7 +79,7 @@ export const PricingPage: React.FC = () => {
 
       <div className="text-center mb-32 px-4">
         <motion.h1 
-          initial={{ y: 50, opacity: 0 }}
+          initial={false}
           animate={{ y: 0, opacity: 1 }}
           transition={{ duration: 1, delay: 0.2 }}
           className="text-5xl md:text-8xl font-black text-transparent bg-clip-text bg-gradient-to-b from-white to-neutral-700 uppercase tracking-tighter mb-6"
@@ -88,7 +87,7 @@ export const PricingPage: React.FC = () => {
           Investissez<br/>Intelligemment
         </motion.h1>
         <motion.p 
-          initial={{ y: 50, opacity: 0 }}
+          initial={false}
           animate={{ y: 0, opacity: 1 }}
           transition={{ duration: 1, delay: 0.4 }}
           className="text-xl md:text-3xl text-neutral-400 font-light max-w-3xl mx-auto"
