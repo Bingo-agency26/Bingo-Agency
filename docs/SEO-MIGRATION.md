@@ -42,3 +42,9 @@ Cette migration technique ne valide pas les affirmations historiques des article
 - Après déploiement : inspecter les URL dans Search Console, soumettre le sitemap et mesurer PageSpeed mobile/ordinateur. Un test local ne remplace pas les Core Web Vitals réels.
 
 Le workflow de déploiement ne s’exécute que pour `main`. Les pull requests exécutent les contrôles sans publication. La branche de travail n’est pas un déploiement public.
+
+## Photos originales pour les prochains articles
+
+Chaque prochain article doit recevoir une photographie illustrative générée pour son sujet, avec une direction visuelle naturelle et documentaire. Varier les scènes et les compositions ; éviter les robots, les hologrammes, les fausses interfaces, les chiffres inventés à l’écran et les mises en scène de bureau génériques. Ne jamais présenter la scène générée comme les locaux de l’agence ou un vrai client.
+
+Conserver le prompt, la provenance générée et le statut de validation dans le registre éditorial. Vérifier visuellement les mains, les objets, les écrans et le recadrage mobile. Préparer des versions WebP/AVIF adaptées aux tailles d’affichage, un nom de fichier descriptif, des dimensions réservées et un texte alternatif décrivant réellement la scène. L’image et son article passent ensemble à la validation humaine avant publication. Le premier exemple visuel a été livré séparément pour validation ; il ne remplace pas automatiquement une image existante.
