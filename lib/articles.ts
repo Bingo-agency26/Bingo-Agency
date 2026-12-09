@@ -4,6 +4,7 @@ export type Article = (typeof articles)[number];
 export const articlePath = (article: Pick<Article, 'slug'>) => `/blog/${article.slug}/`;
 export const findArticle = (slug: string) => articles.find(article => article.slug === slug);
 export function imageVariants(src: string) {
+  if (src === '/assets/images/google-ads-atelier-1440.webp') return { src, srcSet: [640, 960, 1440].map(w => `/assets/images/google-ads-atelier-${w}.webp ${w}w`).join(', ') };
   if (!src.startsWith('https://images.unsplash.com/')) return {};
   const sized = (width: number) => {
     const url = new URL(src);

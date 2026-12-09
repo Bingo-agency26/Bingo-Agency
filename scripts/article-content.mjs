@@ -43,7 +43,7 @@ export function normalizeArticles(rows, overrides = {}) {
       seoTitle: plainText(o.seoTitle || raw.seoTitle || embeddedTitle || title),
       description: plainText(o.description || raw.description || embeddedDescription || raw.excerpt || '').replaceAll('rentabilité garantie', 'objectifs de rentabilité définis ensemble'),
       excerpt: plainText(raw.excerpt || '').replaceAll('rentabilité garantie', 'objectifs de rentabilité définis ensemble'),
-      category: raw.category || 'Conseils', image: cleanUrl(raw.image || ''), imageAlt: raw.imageAlt || '',
+      category: raw.category || 'Conseils', image: cleanUrl(raw.image || ''), imageAlt: raw.imageAlt || '', imageCaption: raw.imageCaption || '',
       date: date.toISOString(), modified: raw.modified || null,
       keyword: o.keyword || raw.keyword || '', intent: o.intent || raw.intent || '',
       status: 'published', content,

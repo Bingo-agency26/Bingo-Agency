@@ -11,7 +11,8 @@ export function ArticlePage() {
     <nav aria-label="Fil d’Ariane" className="text-sm mb-8"><Link to="/">Accueil</Link> / <Link to="/blog/">Blog</Link></nav>
     <h1 className="text-3xl md:text-5xl font-bold leading-tight mb-6">{article.title}</h1>
     <p className="text-gray-600 mb-6">Bingo Agency · <time dateTime={article.date}>{articleDate(article.date)}</time> · {article.readTime}</p>
-    <img src={article.image} {...imageVariants(article.image)} sizes="(min-width:896px) 864px, 100vw" width="1200" height="675" alt={article.imageAlt} {...{fetchpriority:"high"}} className="w-full aspect-video object-cover rounded-2xl mb-10" />
+    <figure className="mb-10"><img src={article.image} {...imageVariants(article.image)} sizes="(min-width:896px) 864px, 100vw" width="1200" height="675" alt={article.imageAlt} {...{fetchpriority:"high"}} className="w-full aspect-video object-cover rounded-2xl" />
+    {article.imageCaption && <figcaption className="text-sm text-gray-600 mt-2">{article.imageCaption}</figcaption>}</figure>
     <div className="article-content prose md:prose-lg max-w-none" dangerouslySetInnerHTML={{__html:article.content}} />
     <aside className="mt-12 p-6 md:p-8 bg-brand-dark text-white rounded-2xl">
       <h2 className="text-2xl font-bold mb-4">Parlons de votre projet</h2>
