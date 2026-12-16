@@ -60,9 +60,9 @@ export function AdminPage() {
   return <div className="pt-36 pb-24 px-4 max-w-5xl mx-auto">
     <h1 className="text-3xl font-bold mb-4">Éditeur du blog</h1>
     <section className="mb-10 rounded-2xl bg-brand-dark text-white p-7">
-      <h2 className="text-2xl font-bold">Modifier un article en ligne</h2>
-      <p className="my-4">Connectez-vous avec le compte GitHub de Bingo Agency et ouvrez Bingo-Agency sur la branche main. Choisissez un article, modifiez le texte et les champs Google, puis enregistrez pour lancer la publication.</p>
-      <a href="https://app.pagescms.org/" className="inline-block bg-white text-black rounded-full px-5 py-3 font-bold">Ouvrir Pages CMS</a>
+      <h2 className="text-2xl font-bold">Créer ou modifier un article</h2>
+      <p className="my-4">Dans « Nouveaux articles », créez votre article, ajoutez une photo et activez « Publier sur le site » avant d’enregistrer. Les dix premiers articles sont accessibles directement dans le menu.</p>
+      <a href="https://app.pagescms.org/github/Bingo-agency26/Bingo-Agency/main" className="inline-block bg-white text-black rounded-full px-5 py-3 font-bold">Ouvrir Pages CMS</a>
     </section>
     <h2 className="text-2xl font-bold">Brouillons sur cet appareil</h2>
     <p className="mb-6">Préparez vos articles ici. L’enregistrement local reste sur cet appareil et peut être consulté par ses autres utilisateurs. Exportez une copie pour la transmettre à validation. Aucun bouton de cet éditeur ne publie sur le blog.</p>

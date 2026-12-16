@@ -1,4 +1,36 @@
+media:
+  input: public/uploads
+  output: /uploads
+  categories: [image]
 content:
+  - name: articles
+    label: Nouveaux articles
+    type: collection
+    path: content/articles
+    format: json
+    filename: "{primary}.json"
+    view:
+      fields: [title, date, published]
+      primary: title
+    fields:
+      - {name: title, label: Titre, type: string, required: true}
+      - {name: date, label: Date affichée, type: date, required: true}
+      - {name: image, label: Photo de couverture, type: image, required: true}
+      - {name: imageAlt, label: Description de la photo, type: string, required: true}
+      - {name: excerpt, label: Résumé pour le blog et Google, type: text, required: true}
+      - name: content
+        label: Article
+        type: rich-text
+        required: true
+        options:
+          format: html
+      - {name: seoTitle, label: Titre Google personnalisé (facultatif), type: string}
+      - {name: description, label: Description Google personnalisée (facultatif), type: text}
+      - name: published
+        label: Publier sur le site
+        description: Activez puis enregistrez pour publier. Désactivez pour retirer du site. Les fichiers restent dans GitHub.
+        type: boolean
+        default: false
   - name: agence-seo-toulouse
     label: "Agence seo toulouse"
     type: file
