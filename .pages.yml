@@ -1,0 +1,161 @@
+content:
+  - name: agence-seo-toulouse
+    label: "Agence seo toulouse"
+    type: file
+    path: content/seo/agence-seo-toulouse.json
+    fields:
+      - {name: title, label: Titre de la page, type: string, required: true}
+      - {name: seoTitle, label: Titre Google, type: string, required: true}
+      - {name: description, label: Description Google, type: text, required: true}
+      - {name: excerpt, label: Résumé pour le blog, type: text, required: true}
+      - {name: imageAlt, label: Description de la photo, type: string}
+      - name: content
+        label: Article
+        type: rich-text
+        required: true
+        options:
+          format: html
+  - name: agence-google-ads-toulouse
+    label: "Agence google ads toulouse"
+    type: file
+    path: content/seo/agence-google-ads-toulouse.json
+    fields:
+      - {name: title, label: Titre de la page, type: string, required: true}
+      - {name: seoTitle, label: Titre Google, type: string, required: true}
+      - {name: description, label: Description Google, type: text, required: true}
+      - {name: excerpt, label: Résumé pour le blog, type: text, required: true}
+      - {name: imageAlt, label: Description de la photo, type: string}
+      - name: content
+        label: Article
+        type: rich-text
+        required: true
+        options:
+          format: html
+  - name: creation-site-internet-toulouse
+    label: "Creation site internet toulouse"
+    type: file
+    path: content/seo/creation-site-internet-toulouse.json
+    fields:
+      - {name: title, label: Titre de la page, type: string, required: true}
+      - {name: seoTitle, label: Titre Google, type: string, required: true}
+      - {name: description, label: Description Google, type: text, required: true}
+      - {name: excerpt, label: Résumé pour le blog, type: text, required: true}
+      - {name: imageAlt, label: Description de la photo, type: string}
+      - name: content
+        label: Article
+        type: rich-text
+        required: true
+        options:
+          format: html
+  - name: creation-site-internet-toulouse-guide-pme
+    label: "Creation site internet toulouse guide pme"
+    type: file
+    path: content/seo/creation-site-internet-toulouse-guide-pme.json
+    fields:
+      - {name: title, label: Titre de la page, type: string, required: true}
+      - {name: seoTitle, label: Titre Google, type: string, required: true}
+      - {name: description, label: Description Google, type: text, required: true}
+      - {name: excerpt, label: Résumé pour le blog, type: text, required: true}
+      - {name: imageAlt, label: Description de la photo, type: string}
+      - name: content
+        label: Article
+        type: rich-text
+        required: true
+        options:
+          format: html
+  - name: creation-site-web-toulouse-tpe-pme
+    label: "Creation site web toulouse tpe pme"
+    type: file
+    path: content/seo/creation-site-web-toulouse-tpe-pme.json
+    fields:
+      - {name: title, label: Titre de la page, type: string, required: true}
+      - {name: seoTitle, label: Titre Google, type: string, required: true}
+      - {name: description, label: Description Google, type: text, required: true}
+      - {name: excerpt, label: Résumé pour le blog, type: text, required: true}
+      - {name: imageAlt, label: Description de la photo, type: string}
+      - name: content
+        label: Article
+        type: rich-text
+        required: true
+        options:
+          format: html
+  - name: agence-marketing-digital-toulouse
+    label: "Agence marketing digital toulouse"
+    type: file
+    path: content/seo/agence-marketing-digital-toulouse.json
+    fields:
+      - {name: title, label: Titre de la page, type: string, required: true}
+      - {name: seoTitle, label: Titre Google, type: string, required: true}
+      - {name: description, label: Description Google, type: text, required: true}
+      - {name: excerpt, label: Résumé pour le blog, type: text, required: true}
+      - {name: imageAlt, label: Description de la photo, type: string}
+      - name: content
+        label: Article
+        type: rich-text
+        required: true
+        options:
+          format: html
+  - name: referencement-naturel-toulouse
+    label: "Referencement naturel toulouse"
+    type: file
+    path: content/seo/referencement-naturel-toulouse.json
+    fields:
+      - {name: title, label: Titre de la page, type: string, required: true}
+      - {name: seoTitle, label: Titre Google, type: string, required: true}
+      - {name: description, label: Description Google, type: text, required: true}
+      - {name: excerpt, label: Résumé pour le blog, type: text, required: true}
+      - {name: imageAlt, label: Description de la photo, type: string}
+      - name: content
+        label: Article
+        type: rich-text
+        required: true
+        options:
+          format: html
+  - name: agence-web-toulouse
+    label: "Agence web toulouse"
+    type: file
+    path: content/seo/agence-web-toulouse.json
+    fields:
+      - {name: title, label: Titre de la page, type: string, required: true}
+      - {name: seoTitle, label: Titre Google, type: string, required: true}
+      - {name: description, label: Description Google, type: text, required: true}
+      - {name: excerpt, label: Résumé pour le blog, type: text, required: true}
+      - {name: imageAlt, label: Description de la photo, type: string}
+      - name: content
+        label: Article
+        type: rich-text
+        required: true
+        options:
+          format: html
+  - name: agence-communication-digitale-toulouse
+    label: "Agence communication digitale toulouse"
+    type: file
+    path: content/seo/agence-communication-digitale-toulouse.json
+    fields:
+      - {name: title, label: Titre de la page, type: string, required: true}
+      - {name: seoTitle, label: Titre Google, type: string, required: true}
+      - {name: description, label: Description Google, type: text, required: true}
+      - {name: excerpt, label: Résumé pour le blog, type: text, required: true}
+      - {name: imageAlt, label: Description de la photo, type: string}
+      - name: content
+        label: Article
+        type: rich-text
+        required: true
+        options:
+          format: html
+  - name: site-internet-sur-mesure-toulouse
+    label: "Site internet sur mesure toulouse"
+    type: file
+    path: content/seo/site-internet-sur-mesure-toulouse.json
+    fields:
+      - {name: title, label: Titre de la page, type: string, required: true}
+      - {name: seoTitle, label: Titre Google, type: string, required: true}
+      - {name: description, label: Description Google, type: text, required: true}
+      - {name: excerpt, label: Résumé pour le blog, type: text, required: true}
+      - {name: imageAlt, label: Description de la photo, type: string}
+      - name: content
+        label: Article
+        type: rich-text
+        required: true
+        options:
+          format: html

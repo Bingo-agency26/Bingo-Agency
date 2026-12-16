@@ -58,7 +58,13 @@ export function AdminPage() {
     finally { setBusy(false); }
   };
   return <div className="pt-36 pb-24 px-4 max-w-5xl mx-auto">
-    <h1 className="text-3xl font-bold mb-4">Brouillons éditoriaux</h1>
+    <h1 className="text-3xl font-bold mb-4">Éditeur du blog</h1>
+    <section className="mb-10 rounded-2xl bg-brand-dark text-white p-7">
+      <h2 className="text-2xl font-bold">Modifier un article en ligne</h2>
+      <p className="my-4">Connectez-vous avec le compte GitHub de Bingo Agency et ouvrez Bingo-Agency sur la branche main. Choisissez un article, modifiez le texte et les champs Google, puis enregistrez pour lancer la publication.</p>
+      <a href="https://app.pagescms.org/" className="inline-block bg-white text-black rounded-full px-5 py-3 font-bold">Ouvrir Pages CMS</a>
+    </section>
+    <h2 className="text-2xl font-bold">Brouillons sur cet appareil</h2>
     <p className="mb-6">Préparez vos articles ici. L’enregistrement local reste sur cet appareil et peut être consulté par ses autres utilisateurs. Exportez une copie pour la transmettre à validation. Aucun bouton de cet éditeur ne publie sur le blog.</p>
     {cloudEnabled && <section className="p-6 border rounded-xl mb-6"><h2 className="text-xl font-bold mb-4">Espace partagé privé</h2>{!editor ? <form onSubmit={login} className="grid gap-3"><label>E-mail<input className="block border p-3 w-full" type="email" autoComplete="username" required value={email} onChange={e=>setEmail(e.target.value)} /></label><label>Mot de passe<input className="block border p-3 w-full" type="password" autoComplete="current-password" required value={password} onChange={e=>setPassword(e.target.value)} /></label><button disabled={busy} className="border p-3 rounded">Se connecter</button></form> : <div className="flex flex-wrap gap-3"><button disabled={busy} onClick={saveCloud} className="border p-3 rounded">Sauvegarder le brouillon privé</button><button disabled={busy} onClick={loadCloud} className="border p-3 rounded">Charger les brouillons partagés</button><button onClick={()=>signOut(auth)} className="border p-3 rounded">Se déconnecter</button></div>}</section>}
     <div className="grid gap-5 md:grid-cols-2">{[['title','Titre H1'],['slug','Slug'],['seoTitle','Title SEO'],['description','Meta description'],['keyword','Mot-clé principal'],['intent','Intention de recherche'],['image','URL de l’image'],['imageAlt','Description de l’image']].map(([key,label])=><label key={key} className="font-semibold">{label}<input className="mt-2 block w-full border rounded p-3 bg-white font-normal" value={draft[key]} onChange={e=>setDraft({...draft,[key]:e.target.value})} /></label>)}</div>
