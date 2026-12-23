@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Suivi Bingo</title>
+<meta name="description" content="Espace privé de suivi Bingo Agency, protégé par mot de passe.">
+<meta name="robots" content="noindex,nofollow,noarchive">
+<meta name="referrer" content="no-referrer">
+<meta name="theme-color" content="#0E0E0E">
+<meta name="apple-mobile-web-app-title" content="Bingo">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<link rel="apple-touch-icon" href="icone.png">
+<link rel="icon" href="icone.png">
+<link rel="manifest" href="app.webmanifest">
+<style>
+*{box-sizing:border-box}[hidden]{display:none!important}
+body{margin:0;min-height:100vh;background:#0E0E0E;color:#F8F7F1;font:17px/1.5 -apple-system,Arial,sans-serif;display:grid;place-items:center;padding:24px}
+main{width:100%;max-width:400px}img{width:88px;height:88px;margin-left:-8px}
+h1{font-size:34px;line-height:1.05;letter-spacing:-.02em;margin:12px 0 8px}p{margin:0 0 18px;color:#C9C8C2}
+label{display:block;font-weight:600;margin-bottom:6px}
+input,textarea{width:100%;font:17px -apple-system,Arial,sans-serif;padding:14px;border-radius:6px;border:2px solid #555;background:#1f1f1f;color:#F8F7F1;margin-bottom:14px}
+textarea{height:120px;font-size:16px}
+button{width:100%;min-height:52px;border:0;border-radius:6px;background:#FF7A00;color:#0E0E0E;font:700 18px -apple-system,Arial,sans-serif;cursor:pointer}
+button:disabled{opacity:.6}:focus-visible{outline:3px solid #F8F7F1;outline-offset:2px}
+#msg{min-height:1.5em;margin-top:14px;color:#ffb3ba;font-weight:600}
+</style>
+</head>
+<body>
+<main>
+<img src="icone.png" alt="Bingo Agency">
+<h1 id="titre">Ouverture…</h1>
+<p id="aide"></p>
+<form id="f" hidden>
+<input type="text" name="username" autocomplete="username" value="bingo" readonly tabindex="-1" aria-hidden="true" style="position:absolute;left:-9999px;width:1px">
+<label for="mdp">Mot de passe</label><input id="mdp" type="password" required autocomplete="current-password">
+<div id="deux" hidden><label for="mdp2">Encore une fois</label><input id="mdp2" type="password" autocomplete="new-password"></div>
+<button id="ok">Ouvrir</button>
+</form>
+<div id="fin" hidden><label for="code">Ton code</label><textarea id="code" readonly></textarea><button id="copier" type="button">Copier le code</button></div>
+<p id="msg" role="alert"></p>
+</main>
+<script>
+{
+// Le mot de passe ne quitte jamais cet appareil : il protège une clé, et cette clé ouvre les données chiffrées.
+const $=i=>document.getElementById(i),C=self.crypto?.subtle,T=new TextEncoder(),TOURS=1000000;
+const b64=u=>btoa(String.fromCharCode(...new Uint8Array(u))),un=s=>Uint8Array.from(atob(s),c=>c.charCodeAt(0));
+const get=f=>fetch(f+'?t='+Date.now(),{cache:'no-store'}).then(r=>r.ok?r.json():null).catch(()=>null);
+const base=()=>new Promise((y,n)=>{const r=indexedDB.open('suivi-bingo',1);r.onupgradeneeded=()=>r.result.createObjectStore('k');r.onsuccess=()=>y(r.result);r.onerror=()=>n(r.error)});
+const lire=async()=>{try{const d=await base();return await new Promise(y=>{const r=d.transaction('k').objectStore('k').get('cle');r.onsuccess=()=>y(r.result);r.onerror=()=>y(null)})}catch{return null}};
+const garder=async v=>{try{const d=await base();await new Promise(y=>{const t=d.transaction('k','readwrite');t.objectStore('k').put(v,'cle');t.oncomplete=t.onerror=y})}catch{}};
+const pbk=async(m,sel,n)=>C.deriveKey({name:'PBKDF2',hash:'SHA-256',salt:sel,iterations:n},await C.importKey('raw',T.encode(m.normalize('NFC')),'PBKDF2',false,['deriveKey']),{name:'AES-GCM',length:256},false,['encrypt','decrypt']);
+async function montrer(cle,D){
+ const pub=await C.importKey('raw',un(D.e),{name:'ECDH',namedCurve:'P-256'},false,[]);
+ const z=await C.importKey('raw',await C.deriveBits({name:'ECDH',public:pub},cle,256),'HKDF',false,['deriveKey']);
+ const a=await C.deriveKey({name:'HKDF',hash:'SHA-256',salt:un(D.s),info:T.encode('suivi-bingo')},z,{name:'AES-GCM',length:256},false,['decrypt']);
+ const h=new TextDecoder().decode(await C.decrypt({name:'AES-GCM',iv:un(D.i)},a,un(D.d)));
+ const t0=Date.now();document.open();document.write(h);document.close();
+ document.addEventListener('visibilitychange',()=>{if(!document.hidden&&Date.now()-t0>300000)location.reload()});
+}
+const dire=(t,a)=>{$('titre').textContent=t;$('aide').textContent=a||''};
+(async()=>{
+ if(!C)return dire('Page indisponible','Ouvre cette page dans Safari, avec une adresse qui commence par https.');
+ const K=await get('cle.json');
+ if(!K){
+  dire('Choisis ton mot de passe','Au moins 16 caractères. Le plus simple : 4 ou 5 mots qui n’ont rien à voir entre eux. Personne ne pourra le retrouver à ta place.');
+  $('f').hidden=$('deux').hidden=false;$('mdp').autocomplete='new-password';$('ok').textContent='Créer';
+  $('f').onsubmit=async e=>{e.preventDefault();const m=$('mdp').value;$('msg').textContent='';
+   if(m.length<16)return $('msg').textContent='Il faut au moins 16 caractères.';
+   if(new Set(m.toLowerCase()).size<8||/bingo|hamza|azerty|qwerty|motdepasse|password/i.test(m.replace(/\s/g,''))||/^[\d\s.\-\/]+$/.test(m))return $('msg').textContent='Trop facile à deviner. Évite Bingo, ton prénom, les dates et les suites.';
+   if(m!==$('mdp2').value)return $('msg').textContent='Les deux mots de passe sont différents.';
+   $('ok').disabled=true;$('ok').textContent='Création…';
+   try{const p=await C.generateKey({name:'ECDH',namedCurve:'P-256'},true,['deriveBits']),s=crypto.getRandomValues(new Uint8Array(16)),i=crypto.getRandomValues(new Uint8Array(12));
+   const w=await C.encrypt({name:'AES-GCM',iv:i},await pbk(m,s,TOURS),await C.exportKey('pkcs8',p.privateKey));
+   $('code').value='BINGO1.'+[b64(await C.exportKey('raw',p.publicKey)),b64(s),b64(i),b64(w)].join('.')+'.FIN';
+   $('f').hidden=true;$('fin').hidden=false;dire('Copie ce code','Colle-le dans le chat avec Claude. Il ne contient pas ton mot de passe.');}
+   catch{$('msg').textContent='La création a échoué. Recharge la page.';$('ok').disabled=false;$('ok').textContent='Créer'}};
+  $('copier').onclick=async()=>{try{await navigator.clipboard.writeText($('code').value);$('copier').textContent='Copié'}catch{$('code').focus();$('code').select();$('msg').textContent='Appuie sur le texte, puis sur Copier.'}};
+  return}
+ const D=await get('donnees.json');
+ if(!D)return dire('Données introuvables','Vérifie ta connexion, puis rouvre la page.');
+ const g=await lire();if(g&&g.p===K.p)try{return await montrer(g.k,D)}catch{}
+ dire('Suivi Bingo','Ton mot de passe est demandé une seule fois sur ce téléphone.');$('f').hidden=false;
+ $('f').onsubmit=async e=>{e.preventDefault();$('msg').textContent='';$('ok').disabled=true;$('ok').textContent='Ouverture…';
+  let k;try{k=await C.importKey('pkcs8',await C.decrypt({name:'AES-GCM',iv:un(K.i)},await pbk($('mdp').value,un(K.s),K.n),un(K.w)),{name:'ECDH',namedCurve:'P-256'},false,['deriveBits'])}catch{$('msg').textContent='Mot de passe incorrect.'}
+  if(k){await garder({k,p:K.p});try{return await montrer(k,D)}catch{$('msg').textContent='Les données n’ont pas pu être ouvertes.'}}
+  $('ok').disabled=false;$('ok').textContent='Ouvrir'};
+})();
+}
+</script>
+</body>
+</html>
