@@ -100,15 +100,15 @@ export const Hero: React.FC = () => {
             <motion.img 
               whileHover={{ scale: 1.05, rotate: -2 }}
               transition={{ type: "spring", stiffness: 200, damping: 15 }}
-              src={IMAGES.adsDashboard} 
-              alt="Dashboard Ads" 
+              src={IMAGES.portrait}
+              width="700" height="700" alt="Hamza Abdelhaq, fondateur de Bingo Agency" 
               className="rounded-2xl shadow-2xl translate-y-8 border-4 border-white cursor-pointer"
             />
             <motion.img 
               whileHover={{ scale: 1.05, rotate: 2 }}
               transition={{ type: "spring", stiffness: 200, damping: 15 }}
-              src={IMAGES.branding} 
-              alt="Branding" 
+              src={IMAGES.visibility}
+              width="700" height="700" alt="Vos clients vous cherchent. Soyez visible." 
               className="rounded-2xl shadow-2xl translate-y-12 border-4 border-white cursor-pointer"
             />
           </div>

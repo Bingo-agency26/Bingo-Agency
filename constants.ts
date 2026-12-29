@@ -9,6 +9,8 @@ export const LINKS = {
 };
 
 export const IMAGES = {
+  portrait: "/uploads/portrait-bingo.webp",
+  visibility: "/uploads/visuel-soyez-visible.webp",
   heroBg: "/assets/images/hero-bg.jpg",
   logoHeader: "https://img.mailinblue.com/10048989/images/content_library/original/698decc3f03c89654a2a2d01.png",
   logoAlt: "/assets/images/logo-black.png",
