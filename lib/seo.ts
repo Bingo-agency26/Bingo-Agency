@@ -1,11 +1,12 @@
 import { articles, articlePath } from './articles';
 export const SITE = 'https://www.bingo-agency.fr';
 const absolute = (src: string) => src.startsWith('/') ? SITE + src : src;
-// Informations publiques et vérifiées uniquement : ni prix, ni avis, ni horaires.
+// Informations publiques et vérifiées uniquement : ni prix, ni avis. Horaires confirmés le 29/12/2026.
 const organization = {'@type':'ProfessionalService','@id':SITE + '/#agence',name:'Bingo Agency',alternateName:'Bingo Agency Toulouse',url:SITE + '/',logo:SITE + '/uploads/bingo-agency-logo.png',image:SITE + '/uploads/bingo-agency-partage.png',
   description:'Agence de marketing à Toulouse : sites web, publicité Google, Facebook et Instagram, réseaux sociaux, référencement naturel et identité visuelle pour les artisans, commerçants et PME.',
   telephone:'+33668861053',email:'contact@bingo-agency.fr',founder:{'@type':'Person',name:'Hamza Abdelhaq'},
   address:{'@type':'PostalAddress',streetAddress:'6 place du Président Thomas Wilson',postalCode:'31000',addressLocality:'Toulouse',addressRegion:'Occitanie',addressCountry:'FR'},
+  openingHoursSpecification:{'@type':'OpeningHoursSpecification',dayOfWeek:['Monday','Tuesday','Wednesday','Thursday','Friday','Saturday','Sunday'],opens:'00:00',closes:'23:59'},
   areaServed:[{'@type':'City',name:'Toulouse'},{'@type':'AdministrativeArea',name:'Haute-Garonne'},{'@type':'Country',name:'France'}],
   sameAs:['https://www.instagram.com/bingoagencytoulouse/','https://www.facebook.com/profile.php?id=61587929317052','https://www.linkedin.com/company/bingo-agencyy','https://www.youtube.com/@BingoAgency-Toulouse','https://www.lafabriquedunet.fr/agences/agence/bingo-agency']};
 const website = {'@type':'WebSite','@id':SITE + '/#site',url:SITE + '/',name:'Bingo Agency',inLanguage:'fr-FR',publisher:{'@id':SITE + '/#agence'}};
