@@ -4,9 +4,13 @@ on:
   push:
     branches: [main]
   workflow_dispatch:
+  schedule:
+    # Articles programmés (content/scheduled). Plusieurs passages, car GitHub peut
+    # retarder ou sauter une exécution ; sans article à publier, rien n'est reconstruit.
+    - cron: '17 8,10,13,17 * * *'
 
 permissions:
-  contents: read
+  contents: write
   pages: write
   id-token: write
 
@@ -17,33 +21,63 @@ concurrency:
 jobs:
   build:
     runs-on: ubuntu-latest
+    outputs:
+      deploy: ${{ steps.due.outputs.deploy }}
     steps:
       - name: Checkout
         uses: actions/checkout@v4
+        with:
+          ref: main
 
       - name: Setup Node
         uses: actions/setup-node@v4
         with:
           node-version: '22'
 
+      - name: Publish scheduled articles that are due
+        id: due
+        run: |
+          slugs="$(node scripts/publish-due.mjs)"
+          echo "slugs=$slugs" >> "$GITHUB_OUTPUT"
+          if [ -n "$slugs" ] || [ "${{ github.event_name }}" != "schedule" ]; then
+            echo "deploy=true" >> "$GITHUB_OUTPUT"
+          fi
+
       - name: Install dependencies
+        if: steps.due.outputs.deploy == 'true'
         run: npm ci --ignore-scripts
 
       - name: Build
+        if: steps.due.outputs.deploy == 'true'
         run: npm run build
 
       - name: Test content and generated HTML
+        if: steps.due.outputs.deploy == 'true'
         run: npm test && npm run check:html
 
+      - name: Record published articles
+        if: steps.due.outputs.slugs != ''
+        env:
+          SLUGS: ${{ steps.due.outputs.slugs }}
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add content/articles content/scheduled
+          git commit -m "Publier l'article programmé : $SLUGS"
+          git push origin HEAD:main
+
       - name: Setup Pages
+        if: steps.due.outputs.deploy == 'true'
         uses: actions/configure-pages@v4
 
       - name: Upload artifact
+        if: steps.due.outputs.deploy == 'true'
         uses: actions/upload-pages-artifact@v3
         with:
           path: ./dist
 
   deploy:
+    if: needs.build.outputs.deploy == 'true'
     environment:
       name: github-pages
       url: ${{ steps.deployment.outputs.page_url }}
