@@ -57,7 +57,7 @@ export const Contact: React.FC = () => {
                 </div>
                 <div>
                   <h4 className="font-bold text-sm md:text-base" style={{color: '#1A1A1A'}}>Notre Agence</h4>
-                  <p className="text-sm" style={{color: '#4A4A4A'}}>Toulouse, France</p>
+                  <p className="text-sm" style={{color: '#4A4A4A'}}>6 place du Président Thomas Wilson, 31000 Toulouse</p>
                   <a href={LINKS.map} target="_blank" rel="noopener noreferrer" className="text-xs md:text-sm hover:underline" style={{color: '#D33600'}}>Voir sur la carte</a>
                 </div>
               </div>

@@ -54,10 +54,10 @@ export const Hero: React.FC = () => {
           </motion.div>
           
           <h1 className="text-4xl md:text-5xl lg:text-6xl xl:text-7xl font-extrabold leading-tight mb-6" style={{color: '#1A1A1A'}}>
-            Propulsez votre <br/>
+            Votre agence de <br/>
             <span className="text-transparent bg-clip-text bg-gradient-to-r from-[#D33600] to-[#FF6B35]">
-              Business
-            </span> vers de nouveaux sommets.
+              communication
+            </span> <br/>à Toulouse.
           </h1>
           
           <motion.p variants={itemVariants} className="text-lg md:text-xl mb-8 leading-relaxed max-w-xl" style={{color: '#4A4A4A'}}>

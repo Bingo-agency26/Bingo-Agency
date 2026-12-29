@@ -156,7 +156,7 @@ export const ContactPage: React.FC = () => {
                   <div className="w-16 h-16 rounded-full bg-white/20 flex items-center justify-center group-hover:bg-white group-hover:text-[#FF4500] transition-colors">
                     <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" className="w-7 h-7"><rect x="2" y="2" width="20" height="20" rx="5" ry="5"></rect><path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"></path><line x1="17.5" y1="6.5" x2="17.51" y2="6.5"></line></svg>
                   </div>
-                  <span className="text-2xl font-bold">@bingo.agency</span>
+                  <span className="text-lg sm:text-2xl font-bold [overflow-wrap:anywhere]">@bingoagencytoulouse</span>
                 </a>
               </div>
             </div>
@@ -164,10 +164,10 @@ export const ContactPage: React.FC = () => {
             <div>
               <h3 className="text-3xl font-black mb-6">Localisation</h3>
               <div className="flex items-center gap-6">
-                <div className="w-16 h-16 rounded-full bg-white/20 flex items-center justify-center">
+                <div className="w-16 h-16 shrink-0 rounded-full bg-white/20 flex items-center justify-center">
                   <MapPin size={28} />
                 </div>
-                <span className="text-2xl font-bold">Toulouse, France</span>
+                <span className="text-lg sm:text-2xl font-bold">6 place du Président Thomas Wilson, 31000 Toulouse</span>
               </div>
             </div>
             

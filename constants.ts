@@ -5,7 +5,7 @@ export const LINKS = {
   instagram: "https://www.instagram.com/bingoagencytoulouse/",
   tiktok: "https://www.tiktok.com/@bingoagency",
   email: "contact@bingo-agency.fr",
-  map: "https://maps.google.com/?q=Toulouse,France"
+  map: "https://www.google.com/maps/search/?api=1&query=Bingo+Agency+6+place+du+Pr%C3%A9sident+Thomas+Wilson+31000+Toulouse"
 };
 
 export const IMAGES = {
